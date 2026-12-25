@@ -2,7 +2,7 @@ package core;
 import java.util.*;
 
 /* 
-We generalise an ODE to:
+We generalise an ODE System to:
     dy/dt = F(t,y) [Design choice learnt from scipy.integrate]
 y is a phase vector containing all the relevant variables in the phase space
 

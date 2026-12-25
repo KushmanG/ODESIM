@@ -90,7 +90,9 @@ public class BuilderHelper {
         } 
 
         // Now check if the entire LHS is used up
-        if (i == lhs.size() && order > 0 && hasVar) return new intStrBoolStrQuad(order,varName,true, "True"); 
+        // [25/12/26] Removed order > 0 check in the following control flow statement
+        // to let the class constructor exception be handled instead of giving a trivial exception message
+        if (i == lhs.size() && hasVar) return new intStrBoolStrQuad(order,varName,true, "True"); 
         else return new intStrBoolStrQuad(order,varName,false, "Not an Equation");
     }
 

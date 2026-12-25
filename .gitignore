@@ -1,4 +1,9 @@
-analyticTestCases/output/
-xProblemFormulations/
 .DS_Store
-xLegacy/
+systemBuilder/*.csv
+*.zip
+analytictestcases/
+.vscode/
+cli/x*
+x*/
+cli/scratch*
+out/

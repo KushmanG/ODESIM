@@ -6,7 +6,7 @@ import core.helperDataTypes.*;
 import parser.*;
 import expressions.*;
 
-public class Builder {
+public class LineBuilder {
     
     public static Line buildLine(List<Token> tokens) {
         int eqCount = 0;
@@ -45,28 +45,33 @@ public class Builder {
         
         */ 
         
+        // [25/12/26] Moved the constant check above so that zero order equation check doesn't clash wth it
+        boolDoubleStrTriad constant = BuilderHelper.isConstant(lhs, rhs);
+        if (constant.valid()) {
+            String varName = constant.var();
+            double val = constant.value();
+            try {return new Constant(varName, val);}
+            catch (IllegalArgumentException e) {System.out.println(e.getMessage());}
+        }
+
         intStrBoolStrQuad equation = BuilderHelper.isEquation(lhs);
         if (equation.valid()) {
             int order = equation.order();
             String varName = equation.var();
             Parser rhsParser = new Parser(rhs);
             Node rhsTree = rhsParser.parse();
-            return new Equation(varName, order, rhsTree);
+            try {return new Equation(varName, order, rhsTree);}
+            catch (IllegalArgumentException e) {System.out.println(e.getMessage());}
         }  
 
-        boolDoubleStrTriad constant = BuilderHelper.isConstant(lhs, rhs);
-        if (constant.valid()) {
-            String varName = constant.var();
-            double val = constant.value();
-            return new Constant(varName, val);
-        }
 
         intStrDoubleBoolQuad initial = BuilderHelper.isInitial(lhs, rhs);
         if (initial.valid()) {
             int order = initial.order();
             String variable = initial.variable();
             double value = initial.value();
-            return new Initial(variable, order, value);
+            try {return new Initial(variable, order, value);}
+            catch (IllegalArgumentException e) {System.out.println(e.getMessage());}
         }
         
         // If it is none of the above types then throw a ParseException

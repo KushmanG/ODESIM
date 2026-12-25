@@ -12,5 +12,7 @@ package systemBuilder;
         3. The value of the dependant variable (9.8)
 */
 public record Initial(String variable, int order, double value) implements Line {
-    // No constraints
+    public Initial {
+        if (!Double.isFinite(value)) throw new IllegalArgumentException("Initial value must be equal to a Real Number");
+    }
 }

@@ -13,6 +13,12 @@ import expressions.*;
 */
 public record Equation(String variable, int order, Node exprTree) implements Line {
     // Order 0 is not permitted so we need to initialize the constructor
+    // [25/12/26] Constraint removed since equation of order 0 IS valid if LHS has something non constant
+    // and it is of Line Type "Constant" if it does have a constant on RHS, this is handled in LineBuilder.java's
+    // hierarchy of executin. This will now be handled in isEquation() function.
+
+    // Realised changing the order of checks (Eq -> Const -> Init TO Const -> Eq -> Init) fixes the problem
+    // so added it back lol
     public Equation {
         if (order < 1) throw new IllegalArgumentException("Equation of non positive order is not permitted");
     }
