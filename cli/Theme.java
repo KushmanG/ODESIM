@@ -37,7 +37,7 @@ public class Theme {
     static final String version = "v1.0";
     static final String workingDirectory = System.getProperty("user.dir"); // To get the current directory
 
-
+    // Banner
     static final List<String> errors = new ArrayList<>();
     final static String banner() {
         String eLatest = new String("");
@@ -88,5 +88,47 @@ public class Theme {
         return finalBanner;
     }
 
+    final static String boxTop() {
+        return colorString(
+            "╔══════════ EQUATIONS ══════════════════════════════════════════════════════════════════════════════ ",
+            Colors.gradient2
+        );
+    }
 
-}
+    final static String boxBottom() {
+        return colorString(
+            "╚═══════════════════════════════════════════════════════════════════════════════════════════════════", // 100px
+            Colors.gradient6
+        );
+    }
+
+    final static String verticalBorderLine(int count) {
+        // count -> height
+        // We partition [0 to count] into 4 sections and assign 
+        //  - gradient 2 -> Partition 1 i.e 
+        //  - gradient 3 -> Parition 2
+        //  - gradient 4 -> Partition 3
+        //  - gradient 5 -> Partition 4
+        // Partitioning -> [0 to count/4][count/4 to count/2][count/2 to 3count/4][3count/4 to count].. GIF for all divisions
+        // Question is how do I overwrite? You don't need to, count = height so just replace the string, 
+        // at the same cursor, user's cursor will be handled in Prompt.java
+        String string = "";
+        for (int i = 0; i < count-1; i++) {
+            string += "║ " + (i+1) + " |\n";
+        }
+        string += "║ " + count + " |";
+        
+        String s1 = colorString(string.substring(0, 6*count/4), Colors.gradient2);
+        String s2 = colorString(string.substring(6*count/4, 6*count/2), Colors.gradient3);
+        String s3 = colorString(string.substring(6*count/2, 6*3*count/4), Colors.gradient4);
+        String s4 = colorString(string.substring(6*3*count/4, 6*count-1), Colors.gradient5); 
+        return s1+s2+s3+s4;
+    }
+
+
+    public static void main(String[] args) {
+        System.out.println(boxTop());
+        System.out.println(verticalBorderLine(7));
+        System.out.println(boxBottom());
+    }
+}   
