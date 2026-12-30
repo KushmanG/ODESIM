@@ -1,5 +1,6 @@
 # ODESIM
-[Add placeholder for the logo]
+![ODESim logo](assets/logo.png)
+
 This is a software where you can write simple LaTeX equations and solve them using various Integration methods such as RK4, Rk2 or Euler's method to get a CSV of the values of time to the value of the variables at that time.
 
 ## Requirements
@@ -13,6 +14,8 @@ This is a software where you can write simple LaTeX equations and solve them usi
 - After this, you will never have to recompile (unless you download an updated version) and simply write `odesim` in your terminal (in the app directory) to run the ap
 
 A demo on how to use this software is attatched in the video below
-[Add a video placeholder]
 
-A written list of all possible Expression Limitations is given in ExpressionLimitations.md in the app directory
+<!-- Drag your demo video onto the line below in GitHub's editor -->
+*[Demo video goes here]*
+
+A written list of all possible Expression Limitations is given in [ExpressionLimitations.md](ExpressionLimitations.md) in the app directory
