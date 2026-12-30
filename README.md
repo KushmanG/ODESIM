@@ -16,6 +16,8 @@ This is a software where you can write simple LaTeX equations and solve them usi
 A demo on how to use this software is attatched in the video below
 
 <!-- Drag your demo video onto the line below in GitHub's editor -->
-*[Demo video goes here]*
+https://github.com/user-attachments/assets/bc4d67dc-1dc1-420d-a573-e6715fef3417
+
+
 
 A written list of all possible Expression Limitations is given in [ExpressionLimitations.md](ExpressionLimitations.md) in the app directory
