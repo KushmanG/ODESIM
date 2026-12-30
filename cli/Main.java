@@ -2,6 +2,7 @@ package cli;
 import java.io.IOException;
 import java.util.*;
 import systemBuilder.*;
+import io.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -31,6 +32,13 @@ public class Main {
             finalConfig.solve();
             System.out.println("Wrote " + outDir +"/trajectory.csv");
         }
-        catch(IOException e) { System.out.println(e.getMessage());}
+
+        catch(RuntimeException e) { 
+            ErrorLog.log(e.getMessage());
+        }
+
+        catch(IOException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

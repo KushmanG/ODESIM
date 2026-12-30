@@ -154,7 +154,7 @@ public class Prompt {
         }
 
         catch (IOException e) {
-            throw new RuntimeException("Fatal Error: Theme.terminal died", e);
+            throw new RuntimeException("Fatal Error: Terminal died", e);
         }
 
     }
