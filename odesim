@@ -1,0 +1,18 @@
+#!/bin/sh
+DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# recompile only on first run or when a .java file has changed
+if [ ! -f "$DIR/out/.built" ] || [ -n "$(find "$DIR" -name '*.java' -newer "$DIR/out/.built")" ]; then
+    javac -encoding UTF-8 -cp "$DIR/libs/*" -sourcepath "$DIR" -d "$DIR/out" "$DIR/cli/Main.java" || exit 1
+    touch "$DIR/out/.built"
+fi
+
+trap 'tput rmcup' EXIT      # restore your normal screen on the way out
+trap 'exit 130' INT         # Ctrl+C also goes through the line above
+tput smcup                  # switch to the overlay
+tput clear
+
+java --enable-native-access=ALL-UNNAMED -cp "$DIR/out:$DIR/libs/*" cli.Main "$@"
+
+printf '\nPress Enter to close...'
+read -r _
